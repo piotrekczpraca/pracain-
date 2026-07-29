@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mototrip - Szczegóły</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="details-page">
+    <header class="profile-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="home.html" class="logo-container">
+                    <span class="logo-text">moto<span>trip</span></span>
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="profile.html" class="profile-nav-item">
+                    <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span class="label-under" id="headerProfileLabel">Profil</span>
+                </a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="home.html" class="nav-item">
+                <span class="nav-label">Start</span>
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+            </a>
+            <a href="search.html" class="nav-item"><span class="nav-label">Szukaj</span><svg viewBox="0 0 24 24"
+                    width="32" height="32" stroke="currentColor" fill="none" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg></a>
+            <a href="explore.html" class="nav-item"><span class="nav-label">Eksploruj</span><svg viewBox="0 0 24 24"
+                    width="32" height="32" stroke="currentColor" fill="none" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg></a>
+            <a href="zloty.html" class="nav-item"><span class="nav-label">Zloty</span><svg viewBox="0 0 24 24"
+                    width="32" height="32" stroke="currentColor" fill="none" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                </svg></a>
+        </nav>
+    </header>
+
+    <main class="page-container" id="detailsContainer">
+        <!-- Content will be injected here -->
+        <p>Ładowanie...</p>
+    </main>
+
+    <script src="db.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type');
+            const id = urlParams.get('id');
+            const container = document.getElementById('detailsContainer');
+
+            if (!type || !id) {
+                container.innerHTML = '<h1>Błąd: Nie znaleziono elementu.</h1>';
+                return;
+            }
+
+            const item = DB.getItemById(type, id);
+
+            if (!item) {
+                container.innerHTML = '<h1>Błąd: Element nie istnieje w bazie.</h1>';
+                return;
+            }
+
+            let html = '';
+            if (type === 'rallies') {
+                html = `
+                    <div class="details-header">
+                        <img src="${item.image}" alt="${item.title}" style="width: 100%; border-radius: 12px; margin-bottom: 20px;">
+                        <h1 class="page-title">${item.title}</h1>
+                        <p class="details-meta" style="color: var(--accent-orange); font-weight: bold; margin-bottom: 15px;">Data: ${item.date} | Miejsce: ${item.location}</p>
+                        <div class="details-content" style="font-size: 1.1rem; line-height: 1.6;">
+                            ${item.description}
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'news') {
+                html = `
+                    <div class="details-header">
+                        <img src="${item.image}" alt="${item.title}" style="width: 100%; border-radius: 12px; margin-bottom: 20px;">
+                        <h1 class="page-title">${item.title}</h1>
+                        <p class="details-meta" style="color: var(--primary-blue); margin-bottom: 15px;">Kategoria: ${item.category} | Data: ${item.date}</p>
+                        <div class="details-content" style="font-size: 1.1rem; line-height: 1.6;">
+                            ${item.content}
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'trips') {
+                html = `
+                    <div class="details-header">
+                        <img src="${item.image}" alt="${item.title}" style="width: 100%; border-radius: 12px; margin-bottom: 20px;">
+                        <h1 class="page-title">${item.title}</h1>
+                        <p class="details-meta" style="color: #666; margin-bottom: 15px;">Dodane przez: ${item.author}</p>
+                        <div class="details-content" style="font-size: 1.1rem; line-height: 1.6;">
+                            ${item.description}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        });
+    </script>
+</body>
+
+</html>

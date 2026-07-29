@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mototrip - Szukaj</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Search page specific extras */
+        .search-page-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        .search-page-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Category pills */
+        .search-categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 22px 0;
+        }
+
+        .cat-pill {
+            padding: 9px 22px;
+            border-radius: 20px;
+            border: 2px solid #000;
+            background: transparent;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+
+        .cat-pill.active,
+        .cat-pill:hover {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        /* Recent section */
+        .recent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .recent-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #888;
+        }
+
+        .recent-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            background-color: #f5f5f5;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            margin-bottom: 10px;
+        }
+
+        .recent-item:hover {
+            background-color: var(--primary-blue);
+        }
+
+        .recent-item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .recent-item-left svg {
+            flex-shrink: 0;
+            opacity: 0.5;
+        }
+
+        .recent-item-text {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .recent-item-meta {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .recent-delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0.4;
+            transition: opacity 0.15s ease;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .recent-delete-btn:hover {
+            opacity: 1;
+        }
+
+        /* Results area */
+        .search-results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .result-card:hover {
+            background-color: #f7f7f7;
+            border-color: var(--primary-blue);
+            transform: translateX(4px);
+        }
+
+        .result-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background-color: #eee;
+        }
+
+        .result-thumb-placeholder {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            background-color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .result-info {
+            flex: 1;
+        }
+
+        .result-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background-color: var(--accent-orange);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+
+        .result-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .result-sub {
+            font-size: 0.82rem;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+
+        .no-results svg {
+            margin-bottom: 12px;
+            opacity: 0.4;
+        }
+
+        .no-results p {
+            font-weight: 600;
+        }
+
+        .empty-recent {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 24px 0;
+        }
+    </style>
+</head>
+
+<body class="search-page">
+    <header class="profile-header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="home.html" class="logo-container">
+                    <span class="logo-text">moto<span>trip</span></span>
+                </a>
+            </div>
+            <div class="header-right">
+                <a href="profile.html" class="profile-nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" class="icon-user-circle">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span class="label-under">Profil</span>
+                </a>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="home.html" class="nav-item">
+                <span class="nav-label">Start</span>
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+            </a>
+            <a href="search.html" class="nav-item active">
+                <span class="nav-label">Szukaj</span>
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+            </a>
+            <a href="explore.html" class="nav-item">
+                <span class="nav-label">Eksploruj</span>
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg>
+            </a>
+            <a href="zloty.html" class="nav-item">
+                <span class="nav-label">Zloty</span>
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                </svg>
+            </a>
+            <div class="nav-item dropdown-trigger" id="addDropdownTrigger">
+                <span class="nav-label">Dodaj</span>
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                <div class="dropdown-menu" id="addDropdownMenu">
+                    <div class="dropdown-item" onclick="window.location.href='add-zlot.html'"><span
+                            class="drop-label">Zlot</span><svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                        </svg></div>
+                    <div class="dropdown-item" onclick="window.location.href='add-trip.html'"><span
+                            class="drop-label">Wyprawę</span><svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg></div>
+                    <div class="dropdown-item" onclick="window.location.href='add-news.html'"><span
+                            class="drop-label">News</span><svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <line x1="6" y1="8" x2="18" y2="8" />
+                        </svg></div>
+                </div>
+            </div>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-label">Ustawienia</span>
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" fill="none" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="search-page-wrapper">
+            <h1 class="search-page-title">Szukaj</h1>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="mainSearch" placeholder="Szukaj tras, zlotów, użytkowników..."
+                    autocomplete="off">
+                <svg class="search-icon" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none"
+                    stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+            </div>
+
+            <!-- Category Pills -->
+            <div class="search-categories" id="categoryPills">
+                <button class="cat-pill active" data-cat="all">Wszystko</button>
+                <button class="cat-pill" data-cat="trips">Trasy</button>
+                <button class="cat-pill" data-cat="rallies">Zloty</button>
+                <button class="cat-pill" data-cat="users">Użytkownicy</button>
+            </div>
+
+            <hr class="section-divider">
+
+            <!-- Recent Searches (shown when input is empty) -->
+            <div id="recentSection">
+                <div class="recent-header">
+                    <span class="recent-label">Ostatnio wyszukiwane</span>
+                </div>
+                <div id="recentList"></div>
+            </div>
+
+            <!-- Search Results (shown when query is entered) -->
+            <div id="resultsSection" style="display:none;">
+                <div class="recent-header">
+                    <span class="recent-label" id="resultsLabel">Wyniki</span>
+                </div>
+                <div id="resultsList" class="search-results-list"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+    <script>
+        /* ====================================================
+           SEARCH PAGE LOGIC
+        ==================================================== */
+
+        const RECENT_KEY = 'mt_recent_searches';
+        const MAX_RECENT = 3;
+
+        let activeCategory = 'all';
+
+        // ---- Helpers ----
+        function getRecent() {
+            return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+        }
+
+        function saveRecent(list) {
+            localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+        }
+
+        function addToRecent(query, category) {
+            if (!query.trim()) return;
+            let list = getRecent();
+            // Remove duplicate
+            list = list.filter(r => !(r.query === query && r.category === category));
+            list.unshift({ query, category, time: Date.now() });
+            if (list.length > MAX_RECENT) list = list.slice(0, MAX_RECENT);
+            saveRecent(list);
+        }
+
+        function deleteRecent(index) {
+            let list = getRecent();
+            list.splice(index, 1);
+            saveRecent(list);
+            renderRecent();
+        }
+
+        function categoryLabel(cat) {
+            const map = { all: 'Wszystko', trips: 'Trasy', rallies: 'Zloty', users: 'Użytkownicy' };
+            return map[cat] || cat;
+        }
+
+        // ---- Render recent ----
+        function renderRecent() {
+            const list = getRecent();
+            const container = document.getElementById('recentList');
+
+            if (list.length === 0) {
+                container.innerHTML = '<p class="empty-recent">Brak ostatnich wyszukiwań</p>';
+                return;
+            }
+
+            container.innerHTML = list.map((r, i) => `
+                <div class="recent-item" data-index="${i}">
+                    <div class="recent-item-left" onclick="runRecentSearch(${i})">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <div>
+                            <div class="recent-item-text">${escapeHtml(r.query)}</div>
+                            <div class="recent-item-meta">${categoryLabel(r.category)}</div>
+                        </div>
+                    </div>
+                    <button class="recent-delete-btn" onclick="deleteRecent(${i})" title="Usuń">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function runRecentSearch(index) {
+            const list = getRecent();
+            const r = list[index];
+            if (!r) return;
+            document.getElementById('mainSearch').value = r.query;
+            // Set category pill
+            setActiveCategory(r.category);
+            performSearch(r.query, r.category);
+        }
+
+        // ---- Category pills ----
+        function setActiveCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === cat);
+            });
+        }
+
+        document.querySelectorAll('.cat-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setActiveCategory(btn.dataset.cat);
+                const q = document.getElementById('mainSearch').value.trim();
+                if (q) performSearch(q, activeCategory);
+            });
+        });
+
+        // ---- Search logic ----
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function highlight(text, query) {
+            if (!query) return escapeHtml(text);
+            const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return escapeHtml(text).replace(re, '<mark style="background:var(--primary-blue);border-radius:3px;">$1</mark>');
+        }
+
+        function performSearch(query, category) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                showRecent();
+                return;
+            }
+
+            addToRecent(query, category);
+
+            let results = [];
+
+            if (category === 'all' || category === 'trips') {
+                const trips = DB.getItems('trips');
+                trips.filter(t => t.title.toLowerCase().includes(q) || (t.description || '').toLowerCase().includes(q))
+                    .forEach(t => results.push({ type: 'trips', badge: 'Trasa', item: t }));
+            }
+
+            if (category === 'all' || category === 'rallies') {
+                const rallies = DB.getItems('rallies');
+                rallies.filter(r => r.title.toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q) || (r.location || '').toLowerCase().includes(q))
+                    .forEach(r => results.push({ type: 'rallies', badge: 'Zlot', item: r }));
+            }
+
+            if (category === 'all' || category === 'users') {
+                const users = JSON.parse(localStorage.getItem('mt_users') || '[]');
+                users.filter(u => u.username.toLowerCase().includes(q) || (u.location || '').toLowerCase().includes(q))
+                    .forEach(u => results.push({ type: 'users', badge: 'Użytkownik', item: u }));
+            }
+
+            showResults(results, query, category);
+        }
+
+        function showRecent() {
+            document.getElementById('recentSection').style.display = '';
+            document.getElementById('resultsSection').style.display = 'none';
+        }
+
+        function showResults(results, query, category) {
+            document.getElementById('recentSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = '';
+
+            const label = document.getElementById('resultsLabel');
+            label.textContent = `Wyniki dla "${query}" · ${categoryLabel(category)} (${results.length})`;
+
+            const container = document.getElementById('resultsList');
+
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" fill="none" stroke-width="1.5">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <p>Nie znaleziono wyników</p>
+                        <small>Spróbuj innej kategorii lub frazy</small>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = results.map(r => {
+                const { type, badge, item } = r;
+                const thumb = item.image
+                    ? `<img class="result-thumb" src="${item.image}" alt="" onerror="this.style.display='none'">`
+                    : `<div class="result-thumb-placeholder"><svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>`;
+
+                const sub = item.location || item.date || item.bike || item.author || '';
+
+                const href = type === 'users'
+                    ? `profile.html`
+                    : `details.html?type=${type}&id=${item.id}`;
+
+                return `
+                    <a class="result-card" href="${href}">
+                        ${thumb}
+                        <div class="result-info">
+                            <div class="result-badge">${badge}</div>
+                            <div class="result-title">${highlight(item.title || item.username, query)}</div>
+                            ${sub ? `<div class="result-sub">${escapeHtml(sub)}</div>` : ''}
+                        </div>
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2" style="opacity:0.3;flex-shrink:0;">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </a>`;
+            }).join('');
+        }
+
+        // ---- Input binding ----
+        const searchInput = document.getElementById('mainSearch');
+        let debounceTimer;
+
+        searchInput.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            const q = searchInput.value.trim();
+            if (!q) {
+                renderRecent();
+                showRecent();
+                return;
+            }
+            debounceTimer = setTimeout(() => {
+                performSearch(q, activeCategory);
+            }, 300);
+        });
+
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                clearTimeout(debounceTimer);
+                const q = searchInput.value.trim();
+                if (q) performSearch(q, activeCategory);
+            }
+        });
+
+        // ---- Init ----
+        renderRecent();
+    </script>
+</body>
+
+</html>

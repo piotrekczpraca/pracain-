@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Spis Treści - Praca Inżynierska</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --paper-color: #ffffff;
+            --text-main: #2b2b2b;
+            --text-sub: #555555;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .document-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--paper-color);
+            padding: 60px 80px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 4px;
+            /* Efekt kartki papieru */
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--text-main);
+        }
+
+        .toc-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            position: relative;
+        }
+
+        /* Główny punkt (np. 1. Wprowadzenie) */
+        .main-chapter {
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 5px;
+        }
+
+        /* Podpunkt (np. 1.1 Cel) */
+        .sub-chapter {
+            font-weight: 400;
+            font-size: 16px;
+            color: var(--text-sub);
+            padding-left: 30px;
+        }
+
+        /* Dekoracyjne kropki między tekstem a prawym marginesem (opcjonalnie do numerów stron w przyszłości) */
+        .dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted #ccc;
+            margin: 0 15px;
+            position: relative;
+            top: -6px;
+        }
+
+        /* Numer strony zastępczy */
+        .page-num {
+            font-weight: 500;
+            color: var(--text-sub);
+            font-size: 15px;
+        }
+
+        /* Responsywność dla telefonów */
+        @media (max-width: 600px) {
+            .document-container {
+                padding: 30px 20px;
+            }
+
+            .sub-chapter {
+                padding-left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="document-container">
+        <h1>Spis Treści</h1>
+
+        <div class="toc-wrapper">
+            <!-- ROZDZIAŁ 1 -->
+            <div class="row main-chapter">
+                <span>1. Wprowadzenie do tematyki pracy</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>1.1. Cel i zakres pracy</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>1.2. Uzasadnienie wyboru tematu</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>1.3. Charakterystyka problemu organizacji wspólnych przejazdów</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>1.4. Struktura pracy</span>
+            </div>
+
+            <!-- ROZDZIAŁ 2 -->
+            <div class="row main-chapter">
+                <span>2. Analiza potrzeb użytkowników oraz istniejących rozwiązań</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>2.1. Specyfika środowiska motocyklistów</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>2.2. Problemy w organizacji wspólnych przejazdów</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>2.3. Przegląd dostępnych aplikacji i narzędzi</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>2.4. Wnioski z przeprowadzonej analizy</span>
+            </div>
+
+            <!-- ROZDZIAŁ 3 -->
+            <div class="row main-chapter">
+                <span>3. Technologie wykorzystane w projekcie</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>3.1. Charakterystyka technologii frontendowych (React)</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>3.2. Charakterystyka technologii backendowych (Node.js, Express)</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>3.3. System zarządzania bazą danych (MongoDB)</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>3.4. Komunikacja klient–serwer (REST API)</span>
+            </div>
+
+            <!-- ROZDZIAŁ 4 -->
+            <div class="row main-chapter">
+                <span>4. Specyfikacja wymagań dla systemu</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>4.1. Wymagania funkcjonalne</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>4.2. Wymagania niefunkcjonalne</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>4.3. Przypadki użycia systemu</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>4.4. Scenariusze użytkowania aplikacji</span>
+            </div>
+
+            <!-- ROZDZIAŁ 5 -->
+            <div class="row main-chapter">
+                <span>5. Projekt aplikacji internetowej</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>5.1. Architektura systemu</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>5.2. Model danych i struktura bazy danych</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>5.3. Projekt interfejsu użytkownika</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>5.4. Integracja z systemami mapowymi</span>
+            </div>
+
+
+            <!-- ROZDZIAŁ 6 -->
+            <div class="row main-chapter">
+                <span>6. Implementacja aplikacji</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>6.1. Implementacja warstwy frontendowej</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>6.2. Implementacja warstwy backendowej</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>6.3. Implementacja bazy danych</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>6.4. Mechanizmy komunikacji użytkowników</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>6.5. Obsługa multimediów</span>
+            </div>
+
+            <!-- ROZDZIAŁ 7 -->
+            <div class="row main-chapter">
+                <span>7. Testowanie i uruchomienie systemu</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>7.1. Plan i metodyka testów</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>7.2. Testy funkcjonalne aplikacji</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>7.3. Testy wydajnościowe</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>7.4. Proces wdrożenia aplikacji</span>
+            </div>
+
+            <!-- ROZDZIAŁ 8 -->
+            <div class="row main-chapter">
+                <span>8. Podsumowanie i dalszy rozwój systemu</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>8.1. Ocena realizacji założeń projektowych</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>8.2. Możliwości rozbudowy aplikacji</span>
+            </div>
+            <div class="row sub-chapter">
+                <span>8.3. Wnioski końcowe</span>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

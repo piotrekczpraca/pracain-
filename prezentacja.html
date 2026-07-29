@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <title>Prezentacja Dyplomowa - MotoTrip</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/night.min.css" id="theme">
+    <style>
+        .reveal h1,
+        .reveal h2,
+        .reveal h3,
+        .reveal h4 {
+            text-transform: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .highlight {
+            color: #f39c12;
+        }
+
+        .university-header {
+            font-size: 0.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            color: #ddd;
+        }
+
+        .title-slide h3 {
+            font-size: 1.3em;
+            margin: 20px 0;
+            line-height: 1.2;
+        }
+
+        /* Diagram CSS */
+        .diagram-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .diagram-box {
+            background: #2a2a2a;
+            border: 2px solid #f39c12;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            min-width: 120px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .diagram-arrow {
+            font-size: 1.5em;
+            color: #f39c12;
+        }
+
+        .app-frame-container {
+            border: 4px solid #333;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: #fff;
+            height: 400px;
+            position: relative;
+        }
+
+        .app-frame-container::before {
+            content: 'MotoTrip App';
+            display: block;
+            background: #111;
+            color: #888;
+            font-size: 14px;
+            padding: 5px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        iframe {
+            width: 100%;
+            height: calc(100% - 30px);
+            border: none;
+        }
+
+        .grid-frames {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Zmniejszamy marginesy w listach zeby tekst byl bardziej zwarty */
+        .reveal ul li {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- 1. Strona Tytułowa -->
+            <section class="title-slide">
+                <div class="university-header">
+                    <p>Politechnika</p>
+                    <p>Wydział Informatyki i Telekomunikacji</p>
+                    <p>Kierunek: Informatyka</p>
+                </div>
+
+                <h4 style="color: #f39c12;">PRACA DYPLOMOWA INŻYNIERSKA</h4>
+
+                <h3>Projekt i implementacja aplikacji internetowej wspomagającej planowanie i organizację wspólnych
+                    przejazdów motocyklistów</h3>
+
+                <div
+                    style="margin-top: 50px; font-size: 0.7em; text-align: right; border-top: 1px solid #444; padding-top: 20px;">
+                    <p>Autor: <strong>Piotr Czajka</strong></p>
+                    <p>Promotor: <strong>dr inż. Artur Niewiarowski</strong></p>
+                </div>
+            </section>
+
+            <!-- 2. Spis treści -->
+            <section>
+                <h2>Spis Treści</h2>
+                <ol style="font-size: 0.8em; line-height: 1.5;">
+                    <li>Wstęp do projektu</li>
+                    <li>Cel pracy</li>
+                    <li>Zakres zrealizowanych zadań</li>
+                    <li>Wybrane elementy pracy:
+                        <ul>
+                            <li>Implementacja i wdrożenie</li>
+                            <li>Testowanie aplikacji</li>
+                        </ul>
+                    </li>
+                    <li>Prezentacja interfejsu</li>
+                    <li>Wnioski końcowe</li>
+                </ol>
+            </section>
+
+            <!-- 3. Wstęp -->
+            <section>
+                <h2>Wstęp</h2>
+                <ul style="font-size: 0.8em; text-align: left;">
+                    <li class="fragment">Zauważyłem, że organizacja wspólnych wyjazdów na motocyklach bywa chaotyczna.
+                    </li>
+                    <li class="fragment">Często musimy używać naraz komunikatorów, grup na Facebooku i osobnych map.
+                    </li>
+                    <li class="fragment">Pomysł na <span class="highlight">MotoTrip</span> to zbudowanie jednego
+                        dedykowanego miejsca dla społeczności motocyklistów, gdzie można dogadać zlot i łatwo wymienić
+                        się
+                        plikiem z trasą.</li>
+                </ul>
+            </section>
+
+            <!-- 4. Cel pracy -->
+            <section>
+                <h2>Cel Pracy</h2>
+                <div
+                    style="font-size: 0.75em; text-align: left; background: rgba(0,0,0,0.2); padding: 20px; border-radius: 10px;">
+                    <p><strong>Główny cel:</strong> Opracowanie i wdrożenie działającej aplikacji internetowej, która
+                        ułatwi
+                        motocyklistom wspólne organizowanie zlotów.</p>
+
+                    <p style="margin-top: 15px;"><strong>Zadania pośrednie:</strong></p>
+                    <ul>
+                        <li>Opracowanie systemu profili użytkowników.</li>
+                        <li>Zaimplementowanie modułu do udostępniania i pobierania gotowych tras (w odpowiednich
+                            formatach
+                            plików).</li>
+                        <li>Integracja z mapą ułatwiająca przeglądanie dodanych lokalizacji.</li>
+                    </ul>
+
+                    <p style="margin-top: 15px;" class="highlight"><strong>Mój autorski wkład:</strong></p>
+                    <p>Samodzielnie zaprojektowałem układ bazy danych oraz interfejs graficzny aplikacji. Główne
+                        wyzwanie i potencjalne ryzyko dotyczyło tego, że motocykliści będą używać aplikacji głównie na
+                        smartfonach. Rozwiązałem to, dbając o pełną responsywność widoków (RWD).</p>
+                </div>
+            </section>
+
+            <!-- 5. Zakres pracy -->
+            <section>
+                <h2>Zakres Pracy</h2>
+                <div style="font-size: 0.75em; text-align: left;">
+                    <p>Podzieliłem pracę nad projektem na konkretne etapy (rozdziały w pracy):</p>
+                    <ol>
+                        <li><strong>Analiza wymagań:</strong> Zebranie pomysłów i narysowanie diagramów UML, żeby
+                            wiedzieć od czego zacząć.</li>
+                        <li><strong>Wybór technologii:</strong> Zdecydowałem się na stos MERN (MongoDB, Express, React,
+                            Node). Był to naturalny wybór, bo chciałem dynamicznego interfejsu (React) i bazy dobrze
+                            radzącej sobie z plikami i formatem JSON (MongoDB).</li>
+                        <li><strong>Implementacja:</strong> Krok po kroku kodowałem najpierw logikę serwera (backend), a
+                            potem widoki (frontend).</li>
+                        <li><strong>Wdrożenie aplikacji:</strong> Uruchomienie aplikacji na serwerze, aby środowisko
+                            było gotowe i można było z niej korzystać.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- 6. Omówienie wybranych elementów - Implementacja -->
+            <section>
+                <h2>Wybrane Elementy:<br><span class="highlight">Implementacja i architektura</span></h2>
+                <div style="font-size: 0.65em; text-align: left;">
+                    <ul>
+                        <li><strong>Struktura projektu:</strong> Aplikacja jest podzielona na dwie części: widoki
+                            stworzone w React (frontend) oraz API napisane w Node.js (backend).</li>
+                        <li><strong>Baza danych:</strong> MongoDB fajnie sprawdziło się przy zapisywaniu współrzędnych
+                            czy powiązanych plików z trasami.</li>
+                        <li><strong>Styl kodowania:</strong> Starałem się zachować porządek i podzielić kod na mniejsze,
+                            logiczne komponenty. </li>
+                    </ul>
+                </div>
+
+                <div class="diagram-container" style="font-size: 0.6em;">
+                    <div class="diagram-box">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" width="40"
+                            style="margin:0;"><br><strong>Frontend (Interfejs klienta)</strong>
+                    </div>
+                    <div class="diagram-arrow">⇄</div>
+                    <div class="diagram-box">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg" width="50"
+                            style="margin:0;"><br><strong>Backend API (Logika)</strong>
+                    </div>
+                    <div class="diagram-arrow">⇄</div>
+                    <div class="diagram-box">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/MongoDB_Logo.svg" width="80"
+                            style="background:white; padding:5px; border-radius:5px; margin:0;"><br><strong>MongoDB
+                            (Baza Danych)</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Omówienie wybranych elementów - Testowanie -->
+            <section>
+                <h2>Wybrane Elementy:<br><span class="highlight">Testowanie</span></h2>
+                <div style="font-size: 0.75em; text-align: left;">
+                    <p>Aby upewnić się, że aplikacja działa stabilnie, przeprowadziłem kilka rodzajów testów:</p>
+                    <ul style="margin-top: 15px;">
+                        <li><strong>Testy jednostkowe:</strong> Głównie na backendzie – sprawdzałem, czy funkcje
+                            poprawie przetwarzają wrzucane pliki tras.</li>
+                        <li><strong>Testy walidacyjne:</strong> Zabezpieczenia formularzy logowania i rejestracji,
+                            zarówno po stronie widoku (żeby od razu pokazać błąd użytkownikowi), jak i na serwerze (dla
+                            bezpieczeństwa).</li>
+                        <li><strong>Testy integracyjne:</strong> Klikanie po aplikacji sprawdzając, czy po dodaniu zlotu
+                            przez Reacta, faktycznie zapisuje się on prawidłowo w bazie MongoDB.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 8. Zrzuty z aplikacji -->
+            <section>
+                <h2>Interfejs Aplikacji</h2>
+                <div class="grid-frames">
+                    <div>
+                        <div class="app-frame-container">
+                            <iframe data-src="home.html"></iframe>
+                        </div>
+                        <p style="font-size: 0.4em; margin-top: 10px;">Strona startowa - aktualności</p>
+                    </div>
+                    <div>
+                        <div class="app-frame-container">
+                            <iframe data-src="explore.html"></iframe>
+                        </div>
+                        <p style="font-size: 0.4em; margin-top: 10px;">Mapa i przeglądanie wgranych tras</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. Wnioski -->
+            <section>
+                <h2>Wnioski końcowe</h2>
+                <div style="font-size: 0.7em; text-align: left;">
+                    <ul>
+                        <li><strong class="highlight">Czy osiągnąłem cel?</strong> Tak, aplikacja działa i pozwala w
+                            jednym miejscu udostępnić plik z trasą oraz zebrać grupę znajomych na wspólne
+                            spotkanie/wspólny przejazd .</li>
+                        <li><strong class="highlight">Co wyszło fajnie?</strong> Według mnie największym plusem jest
+                            prosty interfejs i zebranie map oraz organizacji wydarzeń na jednej platformie.</li>
+                        <li><strong class="highlight">Co bym poprawił?</strong> Brakuje mi trochę komunikacji na żywo.
+                            Mogłoby się sprawdzić dodanie wbudowanego czatu działającego podczas trwania zlotu.</li>
+                        <li><strong class="highlight">Perspektywy:</strong> Obecne API pozwala na to, aby w przyszłości
+                            dorobić pełnoprawną aplikację mobilną na smartfony (np. w React Native).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 10. Koniec -->
+            <section>
+                <h1 style="color: #f39c12;">Dziękuję za uwagę!</h1>
+                <br>
+                <p style="color: #888; font-size: 0.6em;">Piotr Czajka</p>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            controls: true,
+            progress: true,
+            center: true
+        });
+    </script>
+</body>
+
+</html>
